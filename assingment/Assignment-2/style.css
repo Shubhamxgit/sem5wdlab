@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #eef3f8;
+  color: #17263c;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+main {
+  width: min(92%, 45rem);
+  margin: clamp(1rem, 5vw, 3.5rem) auto;
+  padding: clamp(1rem, 5vw, 2.5rem);
+  border: 1px solid #cbd9e7;
+  border-top: 5px solid #1b4d82;
+  border-radius: 12px;
+  background: #fff;
+}
+
+header { margin-bottom: 1.6rem; }
+header p { margin: 0; }
+.label { color: #1b4d82; font-weight: 650; }
+h1 { margin: 0.2rem 0 0.5rem; font: bold clamp(2rem, 5vw, 3rem)/1.1 Georgia, serif; }
+
+form { display: grid; gap: 1rem; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+label { display: block; font-weight: 650; }
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #8195ad;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+textarea { resize: vertical; }
+small, .optional { color: #465b72; font-size: 0.875rem; font-weight: 400; }
+:focus-visible { outline: 3px solid #3179c4; outline-offset: 2px; }
+
+button, .button {
+  display: inline-block;
+  justify-self: start;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #1b4d82;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover, .button:hover { background: #113962; }
+
+.details {
+  margin: 0 0 1.5rem;
+  border: 1px solid #cbd9e7;
+  border-radius: 6px;
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+  gap: 0.25rem 1rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.details div + div { border-top: 1px solid #cbd9e7; }
+dt { font-weight: 650; }
+dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.errors { padding: 0.85rem 0.85rem 0.85rem 2rem; background: #fff0ef; color: #7d2525; }
+
+@media (max-width: 36rem) {
+  .fields, .details div { grid-template-columns: minmax(0, 1fr); }
+}

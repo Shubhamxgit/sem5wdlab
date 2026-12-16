@@ -1,0 +1,23 @@
+# Local configuration and credentials
+.env
+.env.*
+.aws/
+.ssh/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local output and editor files
+*.log
+*.zip
+*.tmp
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+.codex/
+.agents/

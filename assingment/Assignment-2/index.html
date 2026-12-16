@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Workshop Registration</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/jquery.min.js" defer></script>
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">Web Technology Lab</p>
+      <h1>Workshop registration</h1>
+      <p>Enter your student details and choose a workshop.</p>
+    </header>
+
+    <form action="submit.php" method="post">
+      <div class="fields">
+        <label>Full name
+          <input type="text" name="full_name" autocomplete="name" maxlength="80"
+                 pattern="[\s\S]*[^\s\p{White_Space}][\s\S]*" title="Enter a name with at least one non-space character." required>
+        </label>
+        <label>Student email
+          <input type="email" name="email" autocomplete="email" maxlength="120" required>
+        </label>
+        <div>
+          <label for="roll-no">Roll number</label>
+          <input type="text" id="roll-no" name="roll_no" maxlength="20" pattern="[A-Za-z0-9]{2,20}" aria-describedby="roll-help" required>
+          <small id="roll-help">Use 2–20 letters or numbers.</small>
+        </div>
+        <label>Semester
+          <select name="semester" required>
+            <option value="">Select a semester</option>
+            <option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option>
+            <option value="5">5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option>
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <label for="workshop">Workshop</label>
+        <select id="workshop" name="workshop" aria-describedby="workshop-hint" required>
+          <option value="">Choose a workshop</option>
+          <option value="web" data-hint="Build and style a basic web page.">Web Development</option>
+          <option value="python" data-hint="Practice Python basics with short programs.">Python Basics</option>
+          <option value="cloud" data-hint="Learn how a website is deployed to the cloud.">Cloud Computing</option>
+        </select>
+        <small id="workshop-hint" role="status"></small>
+      </div>
+
+      <div>
+        <label for="reason">Why would you like to join? <span class="optional">(optional)</span></label>
+        <textarea id="reason" name="reason" maxlength="200" rows="3" aria-describedby="reason-count"></textarea>
+        <small id="reason-count">Up to 200 characters</small>
+      </div>
+
+      <button type="submit">Submit registration</button>
+    </form>
+  </main>
+</body>
+</html>
