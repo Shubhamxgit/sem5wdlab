@@ -55,8 +55,8 @@ To add your own profile photo, copy it into this folder as `profile.jpg` and rep
 
 ## Publish with GitHub Pages
 
-1. Keep this folder at `assingment/Assignment-1` in the existing `sem5wdlab` repository.
-2. In GitHub, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **`main`** and **`/(root)`**, and click **Save** if Pages is not already enabled.
-3. The portfolio Home page will be at `https://shubhamxgit.github.io/sem5wdlab/assingment/Assignment-1/`. Visit all three pages, try the Resume toggle and Bio-data print button, and submit this URL.
+1. Keep this folder at `assingment/Assignment-1` in the existing `sem5wdlab` repository. The repository includes a workflow at `.github/workflows/deploy-pages.yml` that publishes only this portfolio.
+2. In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. This one-time setting is required before the workflow can deploy.
+3. After the workflow succeeds, the portfolio Home page will be at `https://shubhamxgit.github.io/sem5wdlab/`. Visit Resume and Bio-data from the navigation and submit this URL.
 
 [GitHub Pages publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
