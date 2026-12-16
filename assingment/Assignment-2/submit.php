@@ -1,87 +1,56 @@
 <?php
-function field(string $name, int $maxLength): ?string {
-    $value = $_POST[$name] ?? '';
-    if (!is_string($value) || strlen($value) > $maxLength * 3 || str_contains($value, "\0")) {
-        return null;
-    }
-
-    // The textarea counts each line break once. Form submissions can send it as CRLF.
-    if ($name === 'reason') {
-        $value = str_replace(["\r\n", "\r"], "\n", $value);
-    }
-
-    if (characterCount($value) > $maxLength) {
-        return null;
-    }
-
-    return preg_replace('/^[\s\x{FEFF}]+|[\s\x{FEFF}]+$/u', '', $value);
-}
-
-function escape(string $value): string {
-    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
-function characterCount(string $value): int {
-    // Like the browser's maxlength, count supplementary Unicode characters as two units.
-    $characters = preg_match_all('/./us', $value);
-    if ($characters === false) {
-        return PHP_INT_MAX;
-    }
-    $supplementary = preg_match_all('/[\x{10000}-\x{10FFFF}]/u', $value);
-    return $characters + $supplementary;
-}
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: index.html', true, 303);
+    header('Location: index.html');
     exit;
 }
 
-header('Content-Type: text/html; charset=UTF-8');
-header('Cache-Control: no-store');
+function escape($value) {
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+}
+
+function getField($name) {
+    if (isset($_POST[$name]) && is_string($_POST[$name])) {
+        return trim($_POST[$name]);
+    }
+    return '';
+}
+
+$name = getField('full_name');
+$email = getField('email');
+$rollNumber = getField('roll_no');
+$semester = getField('semester');
+$workshopCode = getField('workshop');
+$reason = getField('reason');
+
 $workshops = [
     'web' => 'Web Development',
     'python' => 'Python Basics',
-    'cloud' => 'Cloud Computing',
+    'cloud' => 'Cloud Computing'
 ];
 
-$name = field('full_name', 80);
-$email = field('email', 120);
-$roll = field('roll_no', 20);
-$semester = $_POST['semester'] ?? '';
-$workshop = $_POST['workshop'] ?? '';
-$reason = field('reason', 200);
 $errors = [];
 
-if ($name === null || $name === '') {
-    $errors[] = 'Enter a full name of up to 80 characters.';
+if ($name === '') {
+    $errors[] = 'Please enter your name.';
 }
-if ($email === null || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = 'Enter a valid email address of up to 120 characters.';
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = 'Please enter a valid email address.';
 }
-if ($roll === null || !preg_match('/^[A-Za-z0-9]{2,20}$/D', $roll)) {
-    $errors[] = 'Enter a roll number with 2–20 letters or numbers.';
+if (!preg_match('/^[A-Za-z0-9]{2,20}$/', $rollNumber)) {
+    $errors[] = 'Roll number must be 2 to 20 letters or numbers.';
 }
-if (!is_string($semester) || !preg_match('/^[1-8]$/D', $semester)) {
-    $errors[] = 'Select a semester from 1 to 8.';
+if (!in_array($semester, ['1', '2', '3', '4', '5', '6', '7', '8'], true)) {
+    $errors[] = 'Please select a semester.';
 }
-if (!is_string($workshop) || !isset($workshops[$workshop])) {
-    $errors[] = 'Select a workshop from the list.';
+if (!isset($workshops[$workshopCode])) {
+    $errors[] = 'Please select a workshop.';
 }
-if ($reason === null) {
-    $errors[] = 'Enter up to 200 characters for your reason.';
+if (strlen($reason) > 800) {
+    $errors[] = 'Your reason is too long.';
 }
 
-if ($errors) {
+if (count($errors) > 0) {
     http_response_code(422);
-} else {
-    $details = [
-        'Full name' => $name,
-        'Student email' => $email,
-        'Roll number' => strtoupper($roll),
-        'Semester' => $semester,
-        'Workshop' => $workshops[$workshop],
-        'Reason for joining' => $reason === '' ? '—' : $reason,
-    ];
 }
 ?>
 <!doctype html>
@@ -89,34 +58,40 @@ if ($errors) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= $errors ? 'Check your registration' : 'Registration successful' ?></title>
-  <link rel="icon" href="data:,">
+  <title><?php echo count($errors) > 0 ? 'Check your registration' : 'Registration complete'; ?></title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <header>
       <p class="label">Web Technology Lab</p>
-      <h1><?= $errors ? 'Check your registration' : 'Registration successful' ?></h1>
-      <p><?= $errors ? 'Review these fields and submit the form again.' : 'Here are the details you submitted.' ?></p>
+      <?php if (count($errors) > 0): ?>
+        <h1>Please check your form</h1>
+        <p>Fix the following details and submit again.</p>
+      <?php else: ?>
+        <h1>Registration complete</h1>
+        <p>Your registration details are shown below.</p>
+      <?php endif; ?>
     </header>
-    <?php if ($errors): ?>
+
+    <?php if (count($errors) > 0): ?>
       <ul class="errors">
         <?php foreach ($errors as $error): ?>
-          <li><?= escape($error) ?></li>
+          <li><?php echo escape($error); ?></li>
         <?php endforeach; ?>
       </ul>
     <?php else: ?>
       <dl class="details">
-        <?php foreach ($details as $label => $value): ?>
-          <div>
-            <dt><?= escape($label) ?></dt>
-            <dd><?= escape($value) ?></dd>
-          </div>
-        <?php endforeach; ?>
+        <div><dt>Full name</dt><dd><?php echo escape($name); ?></dd></div>
+        <div><dt>Email</dt><dd><?php echo escape($email); ?></dd></div>
+        <div><dt>Roll number</dt><dd><?php echo escape($rollNumber); ?></dd></div>
+        <div><dt>Semester</dt><dd><?php echo escape($semester); ?></dd></div>
+        <div><dt>Workshop</dt><dd><?php echo escape($workshops[$workshopCode]); ?></dd></div>
+        <div><dt>Reason</dt><dd><?php echo $reason === '' ? 'Not provided' : escape($reason); ?></dd></div>
       </dl>
     <?php endif; ?>
-    <a class="button" href="index.html"><?= $errors ? 'Back to registration form' : 'Submit another registration' ?></a>
+
+    <a class="button" href="index.html">Back to registration form</a>
   </main>
 </body>
 </html>

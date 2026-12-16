@@ -5,7 +5,7 @@ This Web Programming Lab assignment is Shubham Kumar’s three-page student port
 ## Technologies and features
 
 - Semantic HTML provides page structure, navigation, and table headers.
-- CSS Grid arranges page sections and Flexbox aligns navigation and buttons. Media queries adapt the layout to small screens and hide navigation and controls when printing.
+- Simple CSS rules style the pages and tables. Flexbox aligns the navigation and footer. A media query adjusts the pages for small screens and print.
 - Vanilla JavaScript opens the browser’s print dialog from the Bio-data page.
 - A local copy of jQuery 3.7.1 loads before `script.js` on the Resume. It toggles the portfolio project details and keeps the button label and `aria-expanded` state in sync. The details are readable if jQuery is unavailable. [jQuery releases](https://releases.jquery.com/jquery/)
 
@@ -42,8 +42,6 @@ To test over HTTP, run `python -m http.server 8000 --bind 127.0.0.1` from inside
 The public contact address on the Resume and Bio-data pages is `shubham3763100@gmail.com`. Update it in both pages if it changes. Project descriptions reflect the details supplied for this assignment; revise them if the implementation changes.
 
 Review the profile and public email address for accuracy before publishing. GitHub Pages makes the published site public. Keep passwords, keys, identification numbers, residential addresses, and confidential material out of the site and repository. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
-To add your own profile photo, copy it into this folder as `profile.jpg` and replace the `div` with `class="portrait"` in `index.html`, including the initials inside it, with `<img class="portrait" src="profile.jpg" alt="Portrait of Your Name">`. Upload the photo alongside the other files when publishing.
 
 ## Test locally
 

@@ -56,7 +56,7 @@ Render's Free Web Service spins down after 15 minutes without inbound traffic, s
 ## Explain in the viva
 
 - **HTML** builds the form. The action points to submit.php. POST puts the fields in the request body, and each input's name identifies a value in PHP.
-- **CSS** uses a responsive grid for the form and styles the confirmation. The definition list pairs each field label with its submitted value.
+- **CSS** styles the form and confirmation page and adjusts the layout on small screens. A definition list pairs each field label with its submitted value.
 - **JavaScript** uses getElementById, addEventListener and textContent to update the character counter when the input event fires.
 - **jQuery** uses the bundled 4.1.0 release with its MIT license. It listens for `change`, reads `data-hint` from the selected option and updates the description with `.text()`.
 - **PHP** reads `$_POST`, checks the values, and returns the confirmation page or a validation page with HTTP `422`. `htmlspecialchars()` displays submitted markup as ordinary text.
