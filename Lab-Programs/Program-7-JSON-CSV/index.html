@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Converter</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: lightgray;
+        }
+
+        textarea, button {
+            margin: 8px;
+            padding: 8px;
+        }
+
+        textarea {
+            width: 80%;
+            height: 120px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            border: 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>JSON Converter</h2>
+    <textarea id="data" placeholder="Enter JSON, CSV, or text"></textarea><br>
+    <button type="button" onclick="convertObject()">JSON to Object</button>
+    <button type="button" onclick="convertDate()">JSON to Date</button>
+    <button type="button" onclick="convertCsv()">JSON to CSV</button>
+    <button type="button" onclick="convertJson()">CSV to JSON</button>
+    <button type="button" onclick="makeHash()">SHA-256 Hash</button><br>
+    <textarea id="output" placeholder="Output will appear here" readonly></textarea>
+
+    <script>
+        function showResult(action) {
+            try {
+                action();
+            } catch (error) {
+                document.getElementById("output").value = "Please check the input format.";
+            }
+        }
+
+        function convertObject() {
+            showResult(function () {
+                var value = JSON.parse(document.getElementById("data").value);
+                document.getElementById("output").value = Object.entries(value)
+                    .map(function (item) { return item[0] + ": " + item[1]; })
+                    .join("\n");
+            });
+        }
+
+        function convertDate() {
+            showResult(function () {
+                var value = JSON.parse(document.getElementById("data").value);
+                document.getElementById("output").value = new Date(value.date).toString();
+            });
+        }
+
+        function convertCsv() {
+            showResult(function () {
+                var records = JSON.parse(document.getElementById("data").value);
+                if (!Array.isArray(records) || records.length === 0) {
+                    throw new Error("Enter an array of objects.");
+                }
+                var csv = Object.keys(records[0]).join(",") + "\n";
+                records.forEach(function (record) {
+                    csv += Object.values(record).join(",") + "\n";
+                });
+                document.getElementById("output").value = csv;
+            });
+        }
+
+        function convertJson() {
+            showResult(function () {
+                var lines = document.getElementById("data").value.trim().split(/\r?\n/);
+                var headings = lines[0].split(",");
+                var records = [];
+                for (var i = 1; i < lines.length; i++) {
+                    var values = lines[i].split(",");
+                    var record = {};
+                    for (var j = 0; j < headings.length; j++) {
+                        record[headings[j]] = values[j] || "";
+                    }
+                    records.push(record);
+                }
+                document.getElementById("output").value = JSON.stringify(records);
+            });
+        }
+
+        async function makeHash() {
+            try {
+                var text = document.getElementById("data").value;
+                var bytes = new TextEncoder().encode(text);
+                var result = await crypto.subtle.digest("SHA-256", bytes);
+                var hash = Array.from(new Uint8Array(result))
+                    .map(function (byte) { return byte.toString(16).padStart(2, "0"); })
+                    .join("");
+                document.getElementById("output").value = "Hash: " + hash;
+            } catch (error) {
+                document.getElementById("output").value = "Hashing needs a secure browser page (HTTPS or localhost).";
+            }
+        }
+    </script>
+</body>
+</html>

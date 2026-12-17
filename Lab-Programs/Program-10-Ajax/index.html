@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Methods</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        function loadText() {
+            var request = new XMLHttpRequest();
+            request.open("GET", "data.txt", true);
+            request.onload = function () {
+                document.getElementById("text1").textContent = request.responseText;
+            };
+            request.send();
+        }
+
+        function loadTextJQuery() {
+            $.ajax({
+                url: "data.txt",
+                success: function (data) {
+                    $("#text2").text(data);
+                }
+            });
+        }
+
+        function loadJSON() {
+            $.getJSON("data.json", function (data) {
+                $("#text3").text(
+                    "Name: " + data.name + "\n" +
+                    "Age: " + data.age + "\n" +
+                    "Course: " + data.course
+                );
+            });
+        }
+
+        function parseJSONData() {
+            var text = '{"name":"Rahul","age":20,"course":"CSE"}';
+            var data = $.parseJSON(text);
+            $("#text4").text(
+                "Name: " + data.name + "\n" +
+                "Age: " + data.age + "\n" +
+                "Course: " + data.course
+            );
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>AJAX Methods</h1>
+        <div class="box">
+            <h2>a) AJAX without jQuery</h2>
+            <button type="button" onclick="loadText()">Load Text</button>
+            <pre id="text1"></pre>
+        </div>
+        <div class="box">
+            <h2>b) AJAX with jQuery</h2>
+            <button type="button" onclick="loadTextJQuery()">Load Text</button>
+            <pre id="text2"></pre>
+        </div>
+        <div class="box">
+            <h2>c) getJSON() Method</h2>
+            <button type="button" onclick="loadJSON()">Load JSON</button>
+            <pre id="text3"></pre>
+        </div>
+        <div class="box">
+            <h2>d) parseJSON() Method</h2>
+            <button type="button" onclick="parseJSONData()">Parse JSON</button>
+            <pre id="text4"></pre>
+        </div>
+    </div>
+</body>
+</html>
