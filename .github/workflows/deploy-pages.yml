@@ -1,4 +1,4 @@
-name: Deploy resume and bio-data site
+name: Deploy resume, bio-data, and registration page
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'assingment/Assignment-1/**'
+      - 'registration.html'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -29,10 +30,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload portfolio files
+      - name: Prepare website files
+        run: |
+          mkdir -p _site
+          cp -R assingment/Assignment-1/. _site/
+          cp registration.html _site/registration.html
+      - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: assingment/Assignment-1
-      - name: Deploy portfolio
+          path: _site
+      - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
