@@ -1,49 +1,101 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registration</title>
+
     <style>
-        body { background: lightblue; font-family: Arial, sans-serif; }
-        h1 { color: darkblue; font-size: 30px; text-align: center; }
-        table { margin: auto; background: white; padding: 20px; }
-        td { padding: 8px; color: darkgreen; font-size: 16px; }
-        input, select, textarea { background: lightyellow; padding: 5px; }
-        #result { width: max-content; max-width: 90%; margin: 20px auto; padding: 16px; background: white; }
+        body {
+            background: lightblue;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: darkblue;
+            font-size: 30px;
+            text-align: center;
+        }
+
+        table {
+            margin: auto;
+            background: white;
+            padding: 20px;
+        }
+
+        td {
+            padding: 8px;
+            color: darkgreen;
+            font-size: 16px;
+        }
+
+        input, select, textarea {
+            background: lightyellow;
+            padding: 5px;
+        }
     </style>
 </head>
+
 <body>
+
     <h1>Registration Form</h1>
-    <form id="registration-form">
+
+    <form>
         <table>
-            <tr><td><label for="name">Name:</label></td><td><input id="name" type="text" name="name" placeholder="Enter your name" required></td></tr>
-            <tr><td><label for="email">Email:</label></td><td><input id="email" type="email" name="email" placeholder="Enter your email" required></td></tr>
-            <tr><td>Gender:</td><td><label><input type="radio" name="gender" value="Male" required> Male</label> <label><input type="radio" name="gender" value="Female"> Female</label></td></tr>
-            <tr><td><label for="course">Course:</label></td><td><select id="course" name="course"><option>BCA</option><option>B.Tech</option><option>MCA</option></select></td></tr>
-            <tr><td>Skills:</td><td><label><input type="checkbox" name="skills" value="HTML"> HTML</label> <label><input type="checkbox" name="skills" value="CSS"> CSS</label></td></tr>
-            <tr><td><label for="address">Address:</label></td><td><textarea id="address" name="address" rows="3" cols="20"></textarea></td></tr>
-            <tr><td colspan="2" style="text-align:center"><button type="submit">Register</button> <button type="reset">Clear</button></td></tr>
+            <tr>
+                <td>Name:</td>
+                <td><input type="text" name="name" placeholder="Enter your name" required></td>
+            </tr>
+
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" name="email" placeholder="Enter your email" required></td>
+            </tr>
+
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+
+            <tr>
+                <td>Gender:</td>
+                <td>
+                    <input type="radio" name="g" value="Male"> Male
+                    <input type="radio" name="g" value="Female"> Female
+                </td>
+            </tr>
+
+            <tr>
+                <td>Course:</td>
+                <td>
+                    <select name="course">
+                        <option>BCA</option>
+                        <option>B.Tech</option>
+                        <option>MCA</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Skills:</td>
+                <td>
+                    <input type="checkbox" name="skills" value="HTML"> HTML
+                    <input type="checkbox" name="skills" value="CSS"> CSS
+                </td>
+            </tr>
+
+            <tr>
+                <td>Address:</td>
+                <td><textarea name="address" rows="3" cols="20"></textarea></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Register">
+                    <input type="reset" value="Clear">
+                </td>
+            </tr>
         </table>
     </form>
-    <section id="result" hidden aria-live="polite"></section>
-    <script>
-        document.getElementById('registration-form').addEventListener('submit', function (event) {
-            event.preventDefault();
-            const form = new FormData(this);
-            const skills = form.getAll('skills');
-            const result = document.getElementById('result');
-            result.replaceChildren();
-            const heading = document.createElement('h2');
-            heading.textContent = 'Registration Details';
-            result.appendChild(heading);
-            [['Name', form.get('name')], ['Email', form.get('email')], ['Gender', form.get('gender')], ['Course', form.get('course')], ['Skills', skills.join(', ') || 'None'], ['Address', form.get('address') || 'Not provided']].forEach(function (item) {
-                const line = document.createElement('p');
-                line.textContent = item[0] + ': ' + item[1];
-                result.appendChild(line);
-            });
-            result.hidden = false;
-        });
-    </script>
+
 </body>
 </html>
