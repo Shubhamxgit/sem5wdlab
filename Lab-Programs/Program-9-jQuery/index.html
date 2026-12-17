@@ -1,71 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>jQuery Program</title>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <style>
-        body {
-            background-color: lightgray;
-            font-family: Arial, sans-serif;
-        }
-
-        #box {
-            width: 100px;
-            height: 100px;
-            background-color: blue;
-            position: relative;
-            margin-top: 20px;
-        }
-
-        button {
-            padding: 8px;
-            margin: 5px;
-        }
-    </style>
+<title>jQuery Program</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body
+{
+background-color: lightgray;
+font-family: Arial;
+}
+#box
+{
+width: 100px;
+height: 100px;
+background-color: blue;
+position: relative;
+margin-top: 20px;
+}
+button
+{
+padding: 8px;
+margin: 5px;
+}
+</style>
 </head>
 <body>
-    <h2>jQuery Append and Animation</h2>
-    <p id="paragraph">Hello</p>
-    <label for="text">Text to append:</label>
-    <input type="text" id="text" placeholder="Enter text">
-    <button type="button" id="add">Append</button>
-
-    <ul id="list">
-        <li>HTML</li>
-        <li>CSS</li>
-    </ul>
-    <label for="item">List item:</label>
-    <input type="text" id="item" placeholder="Enter list item">
-    <button type="button" id="addlist">Add List</button>
-    <br>
-
-    <button type="button" id="animate">Animate</button>
-    <div id="box"></div>
-
-    <script>
-        $(document).ready(function () {
-            $("#add").click(function () {
-                var value = $("#text").val();
-                $("#paragraph").append(document.createTextNode(" " + value));
-            });
-
-            $("#addlist").click(function () {
-                var value = $("#item").val();
-                $("#list").append($("<li>").text(value));
-            });
-
-            $("#animate").click(function () {
-                $("#box").animate({
-                    width: "200px",
-                    height: "150px",
-                    left: "200px"
-                }, 1000, function () {
-                    $(this).css("background-color", "red");
-                });
-            });
-        });
-    </script>
+<h2>jQuery Append and Animation</h2>
+<!-- Paragraph -->
+<p id="p">Hello</p>
+<input type="text" id="text" placeholder="Enter text">
+<button id="add">Append</button>
+<!-- List -->
+<ul id="list">
+<li>HTML</li>
+<li>CSS</li>
+</ul>
+<input type="text" id="item" placeholder="Enter list item">
+<button id="addlist">Add List</button>
+<br>
+<!-- Animation -->
+<button id="animate">Animate</button>
+<div id="box"></div>
+<script>
+$(document).ready(function()
+{
+// a) Append content to paragraph
+$("#add").click(function()
+{
+var x = $("#text").val();
+$("#p").append(" " + x);
+});
+// a) Append content to list
+$("#addlist").click(function()
+{
+var x = $("#item").val();
+$("#list").append("<li>" + x + "</li>");
+});
+// b) Animate the div
+// c) Change background color
+$("#animate").click(function()
+{
+$("#box").animate(
+{
+width: "200px",
+height: "150px",
+left: "200px"
+},
+1000,
+function()
+{
+$(this).css("background-color", "red");
+});
+});
+});
+</script>
 </body>
 </html>

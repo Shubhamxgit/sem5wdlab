@@ -1,113 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSON Converter</title>
-    <style>
-        body {
-            text-align: center;
-            font-family: Arial, sans-serif;
-            background: lightgray;
-        }
-
-        textarea, button {
-            margin: 8px;
-            padding: 8px;
-        }
-
-        textarea {
-            width: 80%;
-            height: 120px;
-        }
-
-        button {
-            background: blue;
-            color: white;
-            border: 0;
-            cursor: pointer;
-        }
-    </style>
+<title>JSON Converter</title>
+<style>
+body {
+text-align: center;
+font-family: Arial;
+background: lightgray;
+}
+textarea,button {
+margin: 8px;
+padding: 8px;
+}
+textarea {
+width: 80%;
+height: 120px;
+}
+button {
+background: blue;
+color: white;
+border: 0;
+}
+</style>
 </head>
 <body>
-    <h2>JSON Converter</h2>
-    <textarea id="data" placeholder="Enter JSON, CSV, or text"></textarea><br>
-    <button type="button" onclick="convertObject()">JSON to Object</button>
-    <button type="button" onclick="convertDate()">JSON to Date</button>
-    <button type="button" onclick="convertCsv()">JSON to CSV</button>
-    <button type="button" onclick="convertJson()">CSV to JSON</button>
-    <button type="button" onclick="makeHash()">SHA-256 Hash</button><br>
-    <textarea id="output" placeholder="Output will appear here" readonly></textarea>
-
-    <script>
-        function showResult(action) {
-            try {
-                action();
-            } catch (error) {
-                document.getElementById("output").value = "Please check the input format.";
-            }
-        }
-
-        function convertObject() {
-            showResult(function () {
-                var value = JSON.parse(document.getElementById("data").value);
-                document.getElementById("output").value = Object.entries(value)
-                    .map(function (item) { return item[0] + ": " + item[1]; })
-                    .join("\n");
-            });
-        }
-
-        function convertDate() {
-            showResult(function () {
-                var value = JSON.parse(document.getElementById("data").value);
-                document.getElementById("output").value = new Date(value.date).toString();
-            });
-        }
-
-        function convertCsv() {
-            showResult(function () {
-                var records = JSON.parse(document.getElementById("data").value);
-                if (!Array.isArray(records) || records.length === 0) {
-                    throw new Error("Enter an array of objects.");
-                }
-                var csv = Object.keys(records[0]).join(",") + "\n";
-                records.forEach(function (record) {
-                    csv += Object.values(record).join(",") + "\n";
-                });
-                document.getElementById("output").value = csv;
-            });
-        }
-
-        function convertJson() {
-            showResult(function () {
-                var lines = document.getElementById("data").value.trim().split(/\r?\n/);
-                var headings = lines[0].split(",");
-                var records = [];
-                for (var i = 1; i < lines.length; i++) {
-                    var values = lines[i].split(",");
-                    var record = {};
-                    for (var j = 0; j < headings.length; j++) {
-                        record[headings[j]] = values[j] || "";
-                    }
-                    records.push(record);
-                }
-                document.getElementById("output").value = JSON.stringify(records);
-            });
-        }
-
-        async function makeHash() {
-            try {
-                var text = document.getElementById("data").value;
-                var bytes = new TextEncoder().encode(text);
-                var result = await crypto.subtle.digest("SHA-256", bytes);
-                var hash = Array.from(new Uint8Array(result))
-                    .map(function (byte) { return byte.toString(16).padStart(2, "0"); })
-                    .join("");
-                document.getElementById("output").value = "Hash: " + hash;
-            } catch (error) {
-                document.getElementById("output").value = "Hashing needs a secure browser page (HTTPS or localhost).";
-            }
-        }
-    </script>
+<h2>JSON Converter</h2>
+<textarea id="data" placeholder="Enter JSON or CSV or String"></textarea><br>
+<button onclick="obj()">JSON to Object</button>
+<button onclick="date()">JSON to Date</button>
+<button onclick="csv()">JSON to CSV</button>
+<button onclick="json()">CSV to JSON</button>
+<button onclick="hash()">SHA-256 Hash</button>
+<br>
+<textarea id="output" placeholder="Output will appear here"></textarea>
+<script>
+function obj() {
+var result = JSON.parse(data.value);
+output.value = Object.entries(result)
+.map(([key, value]) => key + ": " + value)
+.join("\n");
+}
+function date() {
+result = new Date(JSON.parse(data.value).date);
+output.value = result;
+}
+function csv() {
+var x = JSON.parse(data.value);
+var s = Object.keys(x[0]).join(",") + "\n";
+x.forEach(function(a) {
+s += Object.values(a).join(",") + "\n";
+});
+output.value = s;
+}
+function json() {
+var l = data.value.trim().split("\n");
+var k = l[0].split(",");
+var x = [];
+for (var i = 1; i < l.length; i++) {
+var v = l[i].split(","), o = {};
+for (var j = 0; j < k.length; j++)
+o[k[j]] = v[j];
+x[i-1] = o;
+}
+output.value = JSON.stringify(x);
+}
+async function hash() {
+var str = data.value;
+var bytes = new TextEncoder().encode(str);
+var result = await crypto.subtle.digest('SHA-256', bytes);
+var hash = Array.from(new Uint8Array(result))
+.map(b => b.toString(16).padStart(2, '0'))
+.join('');
+output.value = "Hash: " + hash;
+}
+</script>
 </body>
 </html>
