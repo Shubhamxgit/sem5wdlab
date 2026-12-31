@@ -4,6 +4,7 @@
 !style.css
 !form.js
 !submit.php
+!storage.php
 !vendor/
 vendor/**
 !vendor/jquery.min.js
