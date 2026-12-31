@@ -1,6 +1,14 @@
 # Student Workshop Registration · WT Assignment 2
 
-This lab assignment uses HTML, CSS, JavaScript, jQuery and PHP to collect workshop registration details and display them in the browser after successful submission. The assignment also requires hosting on a PHP-enabled cloud platform. The form includes workshop descriptions and a live count for the optional reason. PHP displays the submission for the current visitor without permanently storing registration records.
+Valid registrations are saved to the `registrations` table in PostgreSQL. Set
+`DATABASE_URL` to a PostgreSQL connection URL before running the app. The
+Docker image includes the PHP PDO PostgreSQL driver. The table is created on
+the first successful submission. The public confirmation displays the submitted
+details, and the Render database provides access to saved rows through a SQL client.
+The free Render database expires after 30 days. Export the rows or upgrade
+before expiry if they need to be kept.
+
+This lab assignment uses HTML, CSS, JavaScript, jQuery and PHP to collect workshop registration details and display them in the browser after successful submission. The assignment also requires hosting on a PHP-enabled cloud platform. The form includes workshop descriptions and a live count for the optional reason. PHP saves successful submissions in PostgreSQL.
 
 ## Project files
 
@@ -48,7 +56,7 @@ Open <http://127.0.0.1:10000/> and submit fictional details. Press Ctrl+C to sto
 ## Deploy to Render
 
 1. Keep this folder at `assingment/Assignment-2` in the existing `sem5wdlab` repository. The Dockerfile and `vendor/` directory must remain together here.
-2. In Render, create a **Web Service** from the `sem5wdlab` GitHub repository. Select branch `main`, choose **Docker** as the runtime and **Free** as the instance type, and set **Root Directory** to `assingment/Assignment-2`. Use `./Dockerfile` and leave **Docker Command** blank. Apache listens on `0.0.0.0` using Render's `PORT` value, which defaults to `10000`. The app needs no secrets, database, or persistent disk. [Render Web Services](https://render.com/docs/web-services) · [Docker on Render](https://render.com/docs/docker)
+2. In Render, create a **Web Service** from the `sem5wdlab` GitHub repository. Select branch `main`, choose **Docker** as the runtime and **Free** as the instance type, and set **Root Directory** to `assingment/Assignment-2`. Use `./Dockerfile` and leave **Docker Command** blank. Apache listens on `0.0.0.0` using Render's `PORT` value, which defaults to `10000`. Link the PostgreSQL database as the `DATABASE_URL` environment variable. [Render Web Services](https://render.com/docs/web-services) · [Docker on Render](https://render.com/docs/docker)
 3. Set the HTTP health check path to `/`. Once the service is live, open the assigned HTTPS URL and submit fictional details. Check that the confirmation is styled and displays all six values. [Render health checks](https://render.com/docs/health-checks)
 
 Render's Free Web Service spins down after 15 minutes without inbound traffic, so the next request can take about a minute. [Render Free plan limits](https://render.com/docs/free)

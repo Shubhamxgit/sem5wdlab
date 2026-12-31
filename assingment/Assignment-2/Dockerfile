@@ -13,7 +13,11 @@ RUN set -eu; \
     printf '%s\n' 'display_errors = Off' 'display_startup_errors = Off' 'log_errors = On' \
         > "$PHP_INI_DIR/conf.d/zz-production-errors.ini"
 
-COPY index.html style.css form.js submit.php /var/www/html/
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
+    && docker-php-ext-install pdo_pgsql \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY index.html style.css form.js submit.php storage.php /var/www/html/
 COPY vendor/ /var/www/html/vendor/
 
 RUN apache2ctl configtest && php -l /var/www/html/submit.php

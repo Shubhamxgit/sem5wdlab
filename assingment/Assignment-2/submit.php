@@ -49,8 +49,21 @@ if (strlen($reason) > 800) {
     $errors[] = 'Your reason is too long.';
 }
 
+if (count($errors) === 0) {
+    try {
+        require_once __DIR__ . '/storage.php';
+        saveRegistration($name, $email, $rollNumber, $semester, $workshopCode, $reason);
+    } catch (Throwable $error) {
+        error_log('Registration database save failed.');
+        $errors[] = 'Your registration could not be saved. Please try again later.';
+        http_response_code(503);
+    }
+}
+
 if (count($errors) > 0) {
-    http_response_code(422);
+    if (http_response_code() !== 503) {
+        http_response_code(422);
+    }
 }
 ?>
 <!doctype html>
